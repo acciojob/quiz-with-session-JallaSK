@@ -1,5 +1,59 @@
 //your JS code here.
 
+// Retrieve previously saved answers
+let userAnswers = JSON.parse(sessionStorage.getItem("progress")) || [];
+
+// Get HTML elements
+const questionsElement = document.getElementById("questions");
+const submitButton = document.getElementById("submit");
+const scoreElement = document.getElementById("score");
+
+// Your existing questions array goes here.
+
+// Your existing renderQuestions() function goes here.
+
+// Save answers whenever a radio button is selected
+questionsElement.addEventListener("change", function (e) {
+    if (e.target.type === "radio") {
+        const questionIndex = Number(
+            e.target.name.split("-")[1]
+        );
+
+        userAnswers[questionIndex] = e.target.value;
+
+        sessionStorage.setItem(
+            "progress",
+            JSON.stringify(userAnswers)
+        );
+    }
+});
+
+// Submit quiz and calculate score
+submitButton.addEventListener("click", function () {
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+        if (userAnswers[i] === questions[i].answer) {
+            score++;
+        }
+    }
+
+    // Display final score
+    scoreElement.textContent =
+        `Your score is ${score} out of 5.`;
+
+    // Save score in local storage
+    localStorage.setItem("score", score);
+});
+
+// Restore previous score after refresh
+const savedScore = localStorage.getItem("score");
+
+if (savedScore !== null) {
+    scoreElement.textContent =
+        `Your score is ${savedScore} out of 5.`;
+}
+
 // Do not change code below this line
 // This code will just display the questions to the screen
 const questions = [
